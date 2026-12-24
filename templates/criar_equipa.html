@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Create new Team</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/daisyui@1.19.0/dist/full.js"></script>
+    <script src="/static/vendor/tailwind-3.4.17.js"></script>
 </head>
 
 <body class="bg-gray-50 min-h-screen flex items-center justify-center">
@@ -14,6 +13,7 @@
         </h1>
         
         <form method="POST" class="space-y-6">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <div class="form-control">
                 <label class="label">
                     <span class="label-text font-semibold">Team Name</span>

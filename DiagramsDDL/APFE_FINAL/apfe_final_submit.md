@@ -1,8 +1,8 @@
 # BD: Trabalho Prático APF-T
 
 **Grupo**: P3G1
-- Bernardo Coelho, MEC: 125059
-- Tiago Vale, MEC: 125913
+- Bernardo Coelho
+- Tiago Vale
 
 ## Introdução / Introduction
  

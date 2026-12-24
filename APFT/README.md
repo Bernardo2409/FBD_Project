@@ -22,6 +22,13 @@
 	  name = <nome_db>
 	  username = <utilizador>
 	  password = <password>
+
+	  [app]
+	  secret_key = <chave>
+	  ```
+	- A `secret_key` protege as sessões e é obrigatória. Gere uma com:
+	  ```bash
+	  python -c "import secrets; print(secrets.token_hex(32))"
 	  ```
 
 3. **Popule a base de dados (opcional):**

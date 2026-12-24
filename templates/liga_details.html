@@ -4,9 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <title>{{ liga.nome }} - Fantasy Champ</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/daisyui@1.19.0/dist/full.js"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+    <script src="/static/vendor/tailwind-3.4.17.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous">
 </head>
 
 <body class="bg-gray-100 min-h-screen" data-theme="corporate">
@@ -59,6 +58,7 @@
 
                         <div class="modal-action flex justify-center">
                             <form method="POST" action="/abandonar-liga/{{ liga.id }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                                 <button class="btn bg-red-600 hover:bg-red-700 text-white border-none rounded-full px-5"
                                     style="margin-right: 3px;">
                                     Yes, leave
