@@ -683,8 +683,7 @@ def equipa_jornada(id_equipa, id_jornada):
             print(f"Erro no método fallback: {e2}")
         
         return render_template("error.html", 
-                             message="Erro ao carregar dados da equipa",
-                             details=str(e)), 500
+                             message="Erro ao carregar dados da equipa"), 500
 
 
 @app.route("/equipa/trocar/<id_jogador_campo>/<id_jogador_banco>", methods=["POST"])
@@ -817,8 +816,7 @@ def ver_equipa_liga(id_liga, id_equipa):
     except Exception as e:
         print(f"Erro ao ver equipa da liga: {e}")
         return render_template("error.html",
-                             message="Erro ao carregar equipa",
-                             details=str(e)), 500
+                             message="Erro ao carregar equipa"), 500
 
 
 if __name__ == "__main__":

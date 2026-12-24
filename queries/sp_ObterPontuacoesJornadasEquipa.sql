@@ -1,4 +1,4 @@
-CREATE PROCEDURE sp_ObterPontuacoesJornadasEquipa
+CREATE OR ALTER PROCEDURE sp_ObterPontuacoesJornadasEquipa
     @ID_Equipa UNIQUEIDENTIFIER,
     @Resultado BIT OUTPUT,
     @Mensagem NVARCHAR(200) OUTPUT
@@ -21,9 +21,10 @@ BEGIN
         ORDER BY J.Numero;
         
         SET @Resultado = 1;
-        SET @Mensagem = ''Dados obtidos com sucesso'';
+        SET @Mensagem = 'Dados obtidos com sucesso';
     END TRY
     BEGIN CATCH
         SET @Resultado = 0;
-        SET @Mensagem = ''Erro: '' + ERROR_MESSAGE();
-    END CATCH
+        SET @Mensagem = 'Erro: ' + ERROR_MESSAGE();
+    END CATCH;
+END;

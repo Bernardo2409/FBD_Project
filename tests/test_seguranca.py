@@ -137,6 +137,15 @@ def test_equipa_de_fora_da_liga(client, monkeypatch):
     assert client.get(f"/liga/{LIGA}/equipa/{EQUIPA}").status_code == 200
 
 
+def test_erro_nao_mostra_detalhes(client, monkeypatch):
+    def falha(*a):
+        raise RuntimeError("detalhe interno")
+    monkeypatch.setattr(app_module, "verificar_participacao_liga", falha)
+    r = client.get(f"/liga/{LIGA}/equipa/{EQUIPA}")
+    assert r.status_code == 500
+    assert "Erro ao carregar equipa" in r.text and "detalhe interno" not in r.text
+
+
 def test_codigo_sem_login(client):
     t = token(client)
     with client.session_transaction() as s:
