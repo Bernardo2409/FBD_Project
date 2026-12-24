@@ -1,9 +1,10 @@
+import configparser
 import os
-import secrets
-import uuid
-from datetime import datetime
 
-from flask import Flask, render_template, request, redirect, jsonify, session, url_for
+from flask import Flask, render_template, request, redirect, session
+from flask_limiter import Limiter
+from flask_limiter.util import get_remote_address
+from flask_wtf import CSRFProtect
 
 from persistence.equipa import (
     adicionar_jogador_equipa, 
@@ -41,7 +42,28 @@ from persistence import players
 from persistence.match import list_paginated_matches, read_match
 
 app = Flask(__name__)
-app.secret_key = os.environ.get('SECRET_KEY') or 'chave-temporaria-para-desenvolvimento' 
+
+
+def obter_secret_key():
+    """Lê a chave das sessões de SECRET_KEY ou de [app] secret_key no conf.ini. Sem chave, a app não arranca."""
+    chave = os.environ.get("SECRET_KEY")
+    if not chave:
+        config = configparser.ConfigParser(interpolation=None)
+        config.read("conf.ini")
+        chave = config.get("app", "secret_key", fallback="")
+    if len(chave) < 32:
+        raise RuntimeError(
+            "Falta a chave das sessões (mínimo 32 caracteres). Gere uma com "
+            "python -c \"import secrets; print(secrets.token_hex(32))\" "
+            "e guarde-a em SECRET_KEY ou em [app] secret_key no conf.ini."
+        )
+    return chave
+
+
+app.secret_key = obter_secret_key()
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+CSRFProtect(app)
+limiter = Limiter(get_remote_address, app=app, storage_uri="memory://")
 
 
 @app.route("/", methods=["GET"])
@@ -51,6 +73,7 @@ def login_page():
 
 
 @app.route("/login", methods=["POST"])
+@limiter.limit("10 per minute")
 def login_submit():
     email = request.form.get("email")
     password = request.form.get("password")
@@ -72,6 +95,7 @@ def signup_page():
 
 
 @app.route("/signup", methods=["POST"])
+@limiter.limit("10 per minute")
 def signup_submit():
     first = request.form.get("first")
     last = request.form.get("last")
@@ -341,7 +365,7 @@ def criar_equipa_route():
     return render_template("criar_equipa.html")
 
 
-@app.route("/equipa/adicionar/<posicao>/<jogador_id>")
+@app.route("/equipa/adicionar/<posicao>/<jogador_id>", methods=["POST"])
 def adicionar_jogador_equipa_route(posicao, jogador_id):
     if 'user_id' not in session:
         return redirect("/")
@@ -371,7 +395,7 @@ def adicionar_jogador_equipa_route(posicao, jogador_id):
     return redirect("/equipa")
 
 
-@app.route("/equipa/remover/<jogador_id>")
+@app.route("/equipa/remover/<jogador_id>", methods=["POST"])
 def remover_jogador_equipa_route(jogador_id):
     if 'user_id' not in session:
         return redirect("/")
@@ -458,7 +482,11 @@ def liga_detalhes(liga_id):
     liga = obter_liga_por_id(liga_id)
     if not liga:
         return "Liga não encontrada", 404
-    
+
+    # Só os participantes podem ver uma liga privada e o seu código de convite
+    if liga.id_tipo_liga != 'LT01' and not verificar_participacao_liga(session['user_id'], liga_id):
+        return "Não tens permissão para ver esta liga.", 403
+
     participantes = obter_participantes_liga(liga_id)
     
     jornada_selecionada = request.args.get('jornada', None)
@@ -478,6 +506,9 @@ def liga_detalhes(liga_id):
 
 @app.route("/juntar-liga-codigo", methods=['POST'])
 def juntar_liga_codigo():
+    if 'user_id' not in session:
+        return redirect("/")
+
     codigo = request.form.get("codigo")
     user_id = session["user_id"]
 
@@ -745,6 +776,11 @@ def ver_equipa_liga(id_liga, id_equipa):
         if not verificar_participacao_liga(user_id, id_liga):
             return "Não tens permissão para ver esta equipa.", 403
         
+        # A equipa também tem de participar nesta liga
+        equipas_liga = {str(p['id_equipa']).lower() for p in obter_participantes_liga(id_liga) if p['id_equipa']}
+        if id_equipa.lower() not in equipas_liga:
+            return "Não tens permissão para ver esta equipa.", 403
+
         # Obter detalhes da equipa
         dados_equipa = obter_detalhes_equipa_para_visualizacao(id_equipa)
         
@@ -786,4 +822,5 @@ def ver_equipa_liga(id_liga, id_equipa):
 
 
 if __name__ == "__main__":
-    app.run(debug=True, host="0.0.0.0")
+    # Por omissão, só acessível neste computador e sem modo debug
+    app.run(debug=os.environ.get("FLASK_DEBUG") == "1", host=os.environ.get("FLASK_HOST", "127.0.0.1"))

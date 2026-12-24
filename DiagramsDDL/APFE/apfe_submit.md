@@ -1,8 +1,8 @@
 # BD: Trabalho Prático APFE
 
 **Grupo**: P3G1
-- Bernardo Mota Coelho, MEC: 125059
-- Tiago Francisco Crespo do Vale, MEC: 125913
+- Bernardo Mota Coelho
+- Tiago Francisco Crespo do Vale
 
 ## Introdução / Introduction
 

@@ -1,0 +1,13 @@
+.git
+.gitignore
+conf.ini
+.env
+*.env
+__pycache__/
+*.pyc
+venv/
+.venv/
+flask-env/
+tests/
+APFT/
+DiagramsDDL/

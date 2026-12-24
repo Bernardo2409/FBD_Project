@@ -3,12 +3,16 @@ name = "fbd-project"
 version = "0.1.0"
 description = ""
 authors = [
-    {name = "Bernardo Coelho",email = "bernardomcoelho@ua.pt"}
+    {name = "Bernardo Coelho"}
 ]
 readme = "README.md"
 requires-python = ">=3.13,<4.0"
 dependencies = [
     "flask (>=3.1.2,<4.0.0)",
+    "pyodbc (>=5.3,<6.0)",
+    "argon2-cffi (>=25.1,<26.0)",
+    "flask-wtf (>=1.2.2,<2.0)",
+    "flask-limiter (>=4.0,<5.0)",
 ]
 package-mode = false
 

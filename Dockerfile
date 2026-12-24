@@ -29,6 +29,13 @@ COPY . .
 # Instalar dependências do Python
 RUN pip install --no-cache-dir -r requirements.txt
 
+# Correr com um utilizador sem privilégios
+RUN useradd --create-home app
+USER app
+
+# Dentro do container, aceitar ligações vindas da porta publicada
+ENV FLASK_HOST=0.0.0.0
+
 # Expor a porta 5000 (padrão do Flask)
 EXPOSE 5000
 

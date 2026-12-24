@@ -1,5 +1,23 @@
+import hmac
+
 import pyodbc
+from argon2 import PasswordHasher
+from argon2.exceptions import InvalidHashError, VerificationError
 from persistence.session import create_connection
+
+# O hash Argon2id tem 97 caracteres e cabe na coluna Senha VARCHAR(100)
+_hasher = PasswordHasher()
+
+
+def verificar_password(guardada, password):
+    """Compara a password com o valor guardado: hash Argon2 ou texto simples de contas antigas."""
+    if guardada.startswith("$argon2"):
+        try:
+            return _hasher.verify(guardada, password)
+        except (VerificationError, InvalidHashError):
+            return False
+    return hmac.compare_digest(guardada.encode(), password.encode())
+
 
 def get_users():
     conn = create_connection()
@@ -10,7 +28,6 @@ def get_users():
                 U.PrimeiroNome AS PNome,
                 U.Apelido,
                 U.Email,
-                U.Senha,
                 U.País AS Pais,
                 U.Nacionalidade,
                 U.DataDeNascimento AS BirthDate
@@ -35,19 +52,29 @@ def get_users():
     return users
 
 def login_user(email, password):
+    if not email or not password:
+        return None
+
     conn = create_connection()
     cursor = conn.cursor()
 
     query = """
-        SELECT ID, PrimeiroNome, Apelido, Email
+        SELECT ID, PrimeiroNome, Apelido, Email, Senha
         FROM FantasyChamp.Utilizador
-        WHERE Email = ? AND Senha = ?
+        WHERE Email = ?
     """
 
-    cursor.execute(query, (email, password))
+    cursor.execute(query, (email,))
     row = cursor.fetchone()
 
-    if row:
+    if row and verificar_password(row.Senha, password):
+        # Contas antigas em texto simples passam a hash no primeiro login
+        if not row.Senha.startswith("$argon2"):
+            cursor.execute(
+                "UPDATE FantasyChamp.Utilizador SET Senha = ? WHERE ID = ?",
+                (_hasher.hash(password), row.ID),
+            )
+            conn.commit()
         return {
             "id": row.ID,
             "first": row.PrimeiroNome,
@@ -117,7 +144,7 @@ def create_user_with_ligas(first, last, email, password, country, nationality, b
                 @Mensagem = @Mensagem OUTPUT;
             
             SELECT @UserID, @Sucesso, @Mensagem;
-        """, first, last, email, password, country, nationality, birthdate)
+        """, first, last, email, _hasher.hash(password), country, nationality, birthdate)
         
         result = cursor.fetchone()
         

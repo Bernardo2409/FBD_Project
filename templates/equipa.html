@@ -4,8 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Team</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/daisyui@1.19.0/dist/full.js"></script>
+    <script src="/static/vendor/tailwind-3.4.17.js"></script>
 </head>
 
 <body class="text-gray-900 bg-cover bg-center bg-no-repeat min-h-screen" data-theme="corporate"
@@ -61,8 +60,8 @@
                         {% for avancado in todos_jogadores.Forward %}
                         {% if avancado.id not in equipa.avancados|map(attribute='id') %}
                         <li class="player-item">
-                            <a href="/equipa/adicionar/avancados/{{ avancado.id }}"
-                                class="substituir-jogador {% if avancado.preco > equipa.info.orcamento %}opacity-50 cursor-not-allowed{% endif %}">
+                            <button type="submit" form="equipaForm" formaction="/equipa/adicionar/avancados/{{ avancado.id }}"
+                                class="substituir-jogador w-full text-left {% if avancado.preco > equipa.info.orcamento %}opacity-50 cursor-not-allowed{% endif %}">
                                 <div class="flex items-center gap-3">
                                     <img src="{{ avancado.jogador_imagem }}"
                                         class="w-8 h-8 rounded-full object-cover {% if avancado.preco > equipa.info.orcamento %}opacity-50{% endif %}">
@@ -78,7 +77,7 @@
                                         {% endif %}
                                     </div>
                                 </div>
-                            </a>
+                            </button>
                         </li>
                         {% endif %}
                         {% endfor %}
@@ -94,10 +93,10 @@
         {% if j.estado == 'Active' %}bg-green-500{% elif j.estado == 'On doubt' %}bg-blue-500{% elif j.estado == 'Unavailable' %}bg-black{% elif j.estado == 'Benched' %}bg-yellow-500{% elif j.estado == 'Injured' %}bg-red-500{% else %}bg-gray-200{% endif %}
         {% if j.benched %}opacity-60 border-4 border-yellow-400{% endif %}">
 
-                <a href="/equipa/remover/{{ j.id }}"
+                <button type="submit" form="equipaForm" formaction="/equipa/remover/{{ j.id }}"
                     class="absolute -top-2 -right-2 flex items-center justify-center w-6 h-6 rounded-full border border-red-600 bg-white text-red-600 font-bold hover:bg-red-100 z-10">
                     ✕
-                </a>
+                </button>
 
                 <a href="/players/{{ j.id }}" class="flex-1 mb-2">
                     <div class="flex items-center gap-4">
@@ -146,8 +145,8 @@
                         {% for medio in todos_jogadores.Midfielder %}
                         {% if medio.id not in equipa.medios|map(attribute='id') %}
                         <li class="player-item">
-                            <a href="/equipa/adicionar/medios/{{ medio.id }}"
-                                class="substituir-jogador {% if medio.preco > equipa.info.orcamento %}opacity-50 cursor-not-allowed{% endif %}">
+                            <button type="submit" form="equipaForm" formaction="/equipa/adicionar/medios/{{ medio.id }}"
+                                class="substituir-jogador w-full text-left {% if medio.preco > equipa.info.orcamento %}opacity-50 cursor-not-allowed{% endif %}">
                                 <div class="flex items-center gap-3">
                                     <img src="{{ medio.jogador_imagem }}"
                                         class="w-8 h-8 rounded-full object-cover {% if medio.preco > equipa.info.orcamento %}opacity-50{% endif %}">
@@ -164,7 +163,7 @@
                                         {% endif %}
                                     </div>
                                 </div>
-                            </a>
+                            </button>
                         </li>
                         {% endif %}
                         {% endfor %}
@@ -180,10 +179,10 @@
             {% if j.estado == 'Active' %}bg-green-500{% elif j.estado == 'On doubt' %}bg-blue-500{% elif j.estado == 'Unavailable' %}bg-black{% elif j.estado == 'Benched' %}bg-yellow-500{% elif j.estado == 'Injured' %}bg-red-500{% else %}bg-gray-200{% endif %}
             {% if j.benched %}opacity-60 border-4 border-yellow-400{% endif %}">
 
-                <a href="/equipa/remover/{{ j.id }}"
+                <button type="submit" form="equipaForm" formaction="/equipa/remover/{{ j.id }}"
                     class="absolute -top-2 -right-2 flex items-center justify-center w-6 h-6 rounded-full border border-red-600 bg-white text-red-600 font-bold hover:bg-red-100 z-10">
                     ✕
-                </a>
+                </button>
 
                 <a href="/players/{{ j.id }}" class="flex-1 mb-2">
                     <div class="flex items-center gap-4">
@@ -231,8 +230,8 @@
                         {% for defesa in todos_jogadores.Defender %}
                         {% if defesa.id not in equipa.defesas|map(attribute='id') %}
                         <li class="player-item">
-                            <a href="/equipa/adicionar/defesas/{{ defesa.id }}"
-                                class="substituir-jogador {% if defesa.preco > equipa.info.orcamento %}opacity-50 cursor-not-allowed{% endif %}">
+                            <button type="submit" form="equipaForm" formaction="/equipa/adicionar/defesas/{{ defesa.id }}"
+                                class="substituir-jogador w-full text-left {% if defesa.preco > equipa.info.orcamento %}opacity-50 cursor-not-allowed{% endif %}">
                                 <div class="flex items-center gap-3">
                                     <img src="{{ defesa.jogador_imagem }}"
                                         class="w-8 h-8 rounded-full object-cover {% if defesa.preco > equipa.info.orcamento %}opacity-50{% endif %}">
@@ -248,7 +247,7 @@
                                         {% endif %}
                                     </div>
                                 </div>
-                            </a>
+                            </button>
                         </li>
                         {% endif %}
                         {% endfor %}
@@ -264,10 +263,10 @@
             {% if j.estado == 'Active' %}bg-green-500{% elif j.estado == 'On doubt' %}bg-blue-500{% elif j.estado == 'Unavailable' %}bg-black{% elif j.estado == 'Benched' %}bg-yellow-500{% elif j.estado == 'Injured' %}bg-red-500{% else %}bg-gray-200{% endif %}
             {% if j.benched %}opacity-60 border-4 border-yellow-400{% endif %}">
 
-                <a href="/equipa/remover/{{ j.id }}"
+                <button type="submit" form="equipaForm" formaction="/equipa/remover/{{ j.id }}"
                     class="absolute -top-2 -right-2 flex items-center justify-center w-6 h-6 rounded-full border border-red-600 bg-white text-red-600 font-bold hover:bg-red-100 z-10">
                     ✕
-                </a>
+                </button>
 
                 <a href="/players/{{ j.id }}" class="flex-1 mb-2">
                     <div class="flex items-center gap-4">
@@ -315,8 +314,8 @@
                         {% for gr in todos_jogadores.Goalkeeper %}
                         {% if gr.id not in equipa.gr|map(attribute='id') %}
                         <li class="player-item">
-                            <a href="/equipa/adicionar/gr/{{ gr.id }}"
-                                class="substituir-jogador {% if gr.preco > equipa.info.orcamento %}opacity-50 cursor-not-allowed{% endif %}">
+                            <button type="submit" form="equipaForm" formaction="/equipa/adicionar/gr/{{ gr.id }}"
+                                class="substituir-jogador w-full text-left {% if gr.preco > equipa.info.orcamento %}opacity-50 cursor-not-allowed{% endif %}">
                                 <div class="flex items-center gap-3">
                                     <img src="{{ gr.jogador_imagem }}"
                                         class="w-8 h-8 rounded-full object-cover {% if gr.preco > equipa.info.orcamento %}opacity-50{% endif %}">
@@ -332,7 +331,7 @@
                                         {% endif %}
                                     </div>
                                 </div>
-                            </a>
+                            </button>
                         </li>
                         {% endif %}
                         {% endfor %}
@@ -348,10 +347,10 @@
             {% if j.estado == 'Active' %}bg-green-500{% elif j.estado == 'On doubt' %}bg-blue-500{% elif j.estado == 'Unavailable' %}bg-black{% elif j.estado == 'Benched' %}bg-yellow-500{% elif j.estado == 'Injured' %}bg-red-500{% else %}bg-gray-200{% endif %}
             {% if j.benched %}opacity-60 border-4 border-yellow-400{% endif %}">
 
-                <a href="/equipa/remover/{{ j.id }}"
+                <button type="submit" form="equipaForm" formaction="/equipa/remover/{{ j.id }}"
                     class="absolute -top-2 -right-2 flex items-center justify-center w-6 h-6 rounded-full border border-red-600 bg-white text-red-600 font-bold hover:bg-red-100 z-10">
                     ✕
-                </a>
+                </button>
 
                 <a href="/players/{{ j.id }}" class="flex-1 mb-2">
                     <div class="flex items-center gap-4">
@@ -399,10 +398,10 @@
                     <!-- Card do GR Suplente -->
                     <div class="card shadow-xl p-4 bg-stone-300 relative h-56" data-jogador-id="{{ gr_banco.id }}">
                         <!-- Botão remover -->
-                        <a href="/equipa/remover/{{ gr_banco.id }}"
+                        <button type="submit" form="equipaForm" formaction="/equipa/remover/{{ gr_banco.id }}"
                             class="absolute -top-2 -right-2 flex items-center justify-center w-6 h-6 rounded-full border border-red-600 bg-white text-red-600 font-bold hover:bg-red-100 z-10">
                             ✕
-                        </a>
+                        </button>
 
                         <!-- Info do jogador -->
                         <a href="/players/{{ gr_banco.id }}" class="block mb-2">
@@ -455,10 +454,10 @@
                     {% if i < jogadores_linha_banco|length %} {% set jogador=jogadores_linha_banco[i] %} <!-- Card do
                         Jogador Suplente -->
                         <div class="card shadow-xl p-4 bg-stone-300 relative h-56">
-                            <a href="/equipa/remover/{{ jogador.id }}"
+                            <button type="submit" form="equipaForm" formaction="/equipa/remover/{{ jogador.id }}"
                                 class="absolute -top-2 -right-2 flex items-center justify-center w-6 h-6 rounded-full border border-red-600 bg-white text-red-600 font-bold hover:bg-red-100 z-10">
                                 ✕
-                            </a>
+                            </button>
 
                             <a href="/players/{{ jogador.id }}" class="block mb-2">
                                 <div class="flex flex-col items-center gap-2">
@@ -505,6 +504,9 @@
         </div>
 
     </div>
+
+    <!-- Formulário usado para adicionar, remover e trocar jogadores -->
+    <form id="equipaForm" method="POST"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"></form>
 
     <!-- Modal de Troca -->
     <div id="modalTroca" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
@@ -597,12 +599,10 @@
 
         function confirmarTroca(idJogadorBanco) {
             console.log('Confirmando troca:', jogadorCampoSelecionado, '<->', idJogadorBanco);
-            // Criar formulário e submeter diretamente, sem confirmação
-            const form = document.createElement('form');
-            form.method = 'POST';
+            // Usar o formulário da página e submeter diretamente, sem confirmação
+            const form = document.getElementById('equipaForm');
             form.action = `/equipa/trocar/${jogadorCampoSelecionado}/${idJogadorBanco}`;
             console.log('Submetendo formulário para:', form.action);
-            document.body.appendChild(form);
             form.submit();
         }
 
@@ -630,11 +630,9 @@
             const idGRTitular = grTitulares[0];
             console.log('Trocando GR titular:', idGRTitular, 'com suplente:', idGRBanco);
 
-            // Criar formulário e enviar POST
-            const form = document.createElement('form');
-            form.method = 'POST';
+            // Usar o formulário da página e enviar POST
+            const form = document.getElementById('equipaForm');
             form.action = `/equipa/trocar/${idGRTitular}/${idGRBanco}`;
-            document.body.appendChild(form);
             form.submit();
         }
         }
